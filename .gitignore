@@ -48,3 +48,4 @@ assets/patterns/
 # Python
 __pycache__/
 *.pyc
+orig_rom_2600/
