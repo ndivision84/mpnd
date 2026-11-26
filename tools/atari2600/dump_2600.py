@@ -30,14 +30,17 @@ KNOWN_SIZES = {
 VECTOR_OFFSETS = {"NMI": 0x0FFA, "RESET": 0x0FFC, "IRQ": 0x0FFE}
 
 
+# === PATCH_100: FFFx mirrors for bank switching ===
 def build_bank_patterns():
     """LDA (AD) / STA (8D) с абсолютной адресацией к $1FF4–$1FFB."""
     patterns = {}
-    for low in range(0xF4, 0xFC):
-        addr = 0x1F00 | low
-        le = bytes([low, 0x1F])
-        for opname, opcode in (("LDA", 0xAD), ("STA", 0x8D)):
-            patterns[f"{opname} ${addr:04X}"] = bytes([opcode]) + le
+    # PATCH_100: $1FF4-$1FFB (cart) + $FFF4-$FFFB (mirror, hot-start stubs)
+    for high in (0x1F, 0xFF):
+        for low in range(0xF4, 0xFC):
+            addr = (high << 8) | low
+            le = bytes([low, high])
+            for opname, opcode in (("LDA", 0xAD), ("STA", 0x8D)):
+                patterns[f"{opname} ${addr:04X}"] = bytes([opcode]) + le
     return patterns
 
 
