@@ -49,3 +49,4 @@ assets/patterns/
 __pycache__/
 *.pyc
 orig_rom_2600/
+docs/atari2600/disasm_out/
