@@ -50,3 +50,6 @@ __pycache__/
 *.pyc
 orig_rom_2600/
 docs/atari2600/disasm_out/
+tools/atari2600/rebuild/*.asm
+tools/atari2600/rebuild/*.bin
+tools/atari2600/rebuild/*.a26
