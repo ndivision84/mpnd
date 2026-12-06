@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """patch_45u_2600_annotate.py — обновляет статусы MP-2600 (Аннотирование)."""
 from pathlib import Path
-import sys
 
 STATUS = Path("docs/CHATS_STATUS.md")
 ROADMAP = Path("docs/PROJECT_ROADMAP.md")
@@ -19,10 +18,8 @@ if STATUS.exists():
 
 if ROADMAP.exists():
     c = ROADMAP.read_text(encoding="utf-8")
-    # Добавляем новый пункт в "В работе"
     if "Аннотирование" not in c:
         c = c.replace("## В работе\n", "## В работе\n- [ ] **MP-2600 (Annotation)**: Перевод исходников на русский, семантические метки. Первый автопроход 259 комментариев ✅.\n")
-    # В завершенных оставляем как есть, т.к. байт-перфект никуда не делся
     ROADMAP.write_text(c, encoding="utf-8")
     print("OK: PROJECT_ROADMAP.md обновлён")
 
