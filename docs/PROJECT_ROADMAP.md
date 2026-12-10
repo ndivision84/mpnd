@@ -1,6 +1,7 @@
 # Roadmap v20261204
 
 ## В работе
+- [ ] **MP-BOOK-2600**: Написание книги-энциклопедии (PDF). Исходники получены (28 сессий MP-2600).
 - [ ] **MP-2600 (Annotation)**: Bank 0 ✅ (метки, комменты). Bank 1 — в работе (метки LF54C, LF2DE, LFD4D, zero-page).
 - [ ] **MP-2600 (Annotation)**: Bank 0 ✅ (метки, комменты). Bank 1 — в работе (метки LF54C, LF2DE, LFD4D, zero-page).
 - [ ] **MP-DEV**: patch_46 (TOP-10), patch_47 (JSON), patch_48 (GAME_OVER)
@@ -11,7 +12,6 @@
 - [ ] **MP-SND**: Запуск patch_49 (audio skeleton)
 
 ## Завершённые треки
-- [ ] **MP-2600 (Annotation)**: Bank 1 готов. Bank 0 — 55% (28 сессий). Осталось: таблицы, equates, вычитка.
 
 ## Релизы
 - v20261204 ✅ — MP-2600 static analysis complete
