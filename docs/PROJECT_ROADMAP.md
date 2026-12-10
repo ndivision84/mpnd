@@ -11,7 +11,7 @@
 - [ ] **MP-SND**: Запуск patch_49 (audio skeleton)
 
 ## Завершённые треки
-- [ ] **MP-2600 (Annotation)**: Bank 1 готов (27 сессий). Осталось: Bank 0 + таблицы. Оценка: 20-25 часов.
+- [ ] **MP-2600 (Annotation)**: Bank 1 готов. Bank 0 — 55% (28 сессий). Осталось: таблицы, equates, вычитка.
 
 ## Релизы
 - v20261204 ✅ — MP-2600 static analysis complete
