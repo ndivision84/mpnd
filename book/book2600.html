@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Технический отчёт: Moon Patrol Atari 2600</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+       max-width: 920px; margin: 2em auto; padding: 0 1em; line-height: 1.65; color: #222; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+h1 { border-bottom: 2px solid #333; padding-bottom: 0.2em; }
+h2 { border-bottom: 1px solid #ccc; padding-bottom: 0.15em; margin-top: 2em; }
+table { border-collapse: collapse; margin: 1em 0; display: block; overflow-x: auto; max-width: 100%; }
+th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+code { background: #f5f5f5; padding: 1px 4px; border-radius: 3px;
+       font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.92em; }
+pre { background: #f5f5f5; padding: 1em; overflow-x: auto;
+      border-radius: 4px; border: 1px solid #e0e0e0; }
+pre code { background: transparent; padding: 0; }
+blockquote { border-left: 3px solid #ccc; margin: 1em 0;
+             padding-left: 1em; color: #555; }
+nav.toc { background: #fafafa; padding: 1em 2em; border: 1px solid #ddd;
+          border-radius: 4px; margin: 2em 0; }
+nav.toc > div > ul { margin: 0.3em 0; }
+nav.toc ul { margin: 0.15em 0; padding-left: 1.3em; }
+nav.toc a { color: #0366d6; text-decoration: none; }
+a { color: #0366d6; }
+hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
+</style>
+</head>
+<body>
+<h1>Технический отчёт: Moon Patrol Atari 2600</h1>
+<nav class="toc"><div class="toc">
+<ul>
+<li><a href="#_1">Введение</a></li>
+<li><a href="#moon-patrol-atari-2600">Контекст: Moon Patrol на Atari 2600</a><ul>
+<li><a href="#1">1. Игра</a></li>
+<li><a href="#2-rom">2. Версии ROM</a></li>
+<li><a href="#3">3. Объём различий</a></li>
+<li><a href="#4-bank-1">4. Характер различий (Bank 1)</a><ul>
+<li><a href="#41-pal-ntsc-">4.1. PAL / NTSC-специфика</a></li>
+<li><a href="#42">4.2. Сдвиги таблиц</a></li>
+<li><a href="#43">4.3. Переработка главного блока</a></li>
+<li><a href="#44-">4.4. Формат спрайт-таблиц</a></li>
+</ul>
+</li>
+<li><a href="#5-rom">5. Выбор базового ROM</a></li>
+</ul>
+</li>
+<li><a href="#_2">Методология и инструменты</a><ul>
+<li><a href="#1_1">1. Инструменты</a></li>
+<li><a href="#2-">2. Пайплайн реверс-инжиниринга</a></li>
+<li><a href="#3_1">3. Критерий корректности</a></li>
+<li><a href="#4">4. Скрипты сборки</a></li>
+<li><a href="#5">5. Ограничения</a></li>
+</ul>
+</li>
+<li><a href="#rom">Архитектура ROM</a><ul>
+<li><a href="#1_2">1. Общая структура</a></li>
+<li><a href="#2-rom_1">2. Идентификация ROM</a></li>
+<li><a href="#3-6502">3. Векторы 6502</a></li>
+<li><a href="#4_1">4. Карта памяти и переключение банков</a><ul>
+<li><a href="#41-4k">4.1. Карта секций 4K</a></li>
+<li><a href="#42_1">4.2. Переключение банков</a></li>
+</ul>
+</li>
+<li><a href="#5_1">5. Ключевые подпрограммы</a></li>
+<li><a href="#6-f54cf9a6">6. Главный игровой цикл ($F54C–$F9A6)</a></li>
+<li><a href="#7-tia-">7. TIA-регистры</a><ul>
+<li><a href="#71">7.1. Видео</a></li>
+<li><a href="#72">7.2. Аудио</a></li>
+<li><a href="#73-input">7.3. Input</a></li>
+</ul>
+</li>
+<li><a href="#8-zero-page">8. Zero-page переменные</a></li>
+<li><a href="#9">9. Таблицы данных</a></li>
+<li><a href="#10">10. Бонусные жизни (пороги счёта)</a></li>
+</ul>
+</li>
+<li><a href="#_3">Карта кода и подпрограммы</a><ul>
+<li><a href="#1_3">1. Банки и векторы</a></li>
+<li><a href="#2-boot-flow">2. Boot flow</a></li>
+<li><a href="#3_2">3. Переключение банков</a></li>
+<li><a href="#4_2">4. Ключевые подпрограммы</a><ul>
+<li><a href="#bank-0">Bank 0</a></li>
+<li><a href="#bank-1">Bank 1</a></li>
+</ul>
+</li>
+<li><a href="#5-f54cf9a6">5. Карта главного блока ($F54C–$F9A6)</a></li>
+<li><a href="#6">6. Косвенный доступ к данным</a></li>
+<li><a href="#7-zero-page">7. Zero-page (сводка)</a></li>
+<li><a href="#8">8. Связанные приложения</a></li>
+</ul>
+</li>
+<li><a href="#_4">Графика</a></li>
+<li><a href="#tia">Звук (TIA)</a></li>
+<li><a href="#_5">Игровая механика</a></li>
+<li><a href="#dd00dfff">Данные уровней ($DD00–$DFFF)</a></li>
+<li><a href="#ld80e">Скрытый код LD80E</a></li>
+<li><a href="#_6">Верификация</a></li>
+<li><a href="#future-work">Future Work</a></li>
+<li><a href="#_7">Глоссарий</a></li>
+</ul>
+</div>
+</nav>
+<hr>
+<h1 id="_1">Введение</h1>
+<h1 id="moon-patrol-atari-2600">Контекст: Moon Patrol на Atari 2600</h1>
+<h2 id="1">1. Игра</h2>
+<p>Moon Patrol — аркадная игра (Irem, 1982). Порт для Atari 2600 (Atari, 1983).</p>
+<h2 id="2-rom">2. Версии ROM</h2>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>EU (<code>mp_e.a26</code>)</th>
+<th>USA (<code>mp_u.a26</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Регион</td>
+<td>Европа (PAL)</td>
+<td>США (NTSC)</td>
+</tr>
+<tr>
+<td>Размер</td>
+<td>8192 байт</td>
+<td>8192 байт</td>
+</tr>
+<tr>
+<td>Mapper</td>
+<td>F8 (2 × 4K)</td>
+<td>F8 (2 × 4K)</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>6edf1a9b…cb920d</code></td>
+<td><code>da012153…ecb88</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. Объём различий</h2>
+<p>Всего различающихся байт: <strong>1735 (21.2%)</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Банк</th>
+<th>Диапазон</th>
+<th>Различий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank 0</td>
+<td><code>0x0000–0x0FFF</code></td>
+<td>4 / 4096 (0.1%)</td>
+</tr>
+<tr>
+<td>Bank 1</td>
+<td><code>0x1000–0x1FFF</code></td>
+<td>1731 / 4096 (42.3%)</td>
+</tr>
+</tbody>
+</table>
+<p>Банк 0 (init, zero-page, звук, BCD-арифметика) практически идентичен. Основные различия — в банке 1 (код и связанные таблицы).</p>
+<h2 id="4-bank-1">4. Характер различий (Bank 1)</h2>
+<h3 id="41-pal-ntsc-">4.1. PAL / NTSC-специфика</h3>
+<table>
+<thead>
+<tr>
+<th>Смысл</th>
+<th>EU (PAL)</th>
+<th>USA (NTSC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Счётчик кадров</td>
+<td><code>LDX #$15</code> (21)</td>
+<td><code>LDX #$0F</code> (15)</td>
+</tr>
+<tr>
+<td>Цветовая константа 1</td>
+<td><code>LDA #$32</code></td>
+<td><code>LDA #$72</code></td>
+</tr>
+<tr>
+<td>Цветовая константа 2</td>
+<td><code>LDA #$32</code></td>
+<td><code>LDA #$72</code></td>
+</tr>
+</tbody>
+</table>
+<p>Соотношение 21 / 15 соответствует частотам PAL (50 Гц) / NTSC (60 Гц).</p>
+<h3 id="42">4.2. Сдвиги таблиц</h3>
+<p>Указатели на спрайт-таблицы изменены на +5 байт (<code>$FDDD → $FDE2</code>); сами таблицы сдвинуты — согласуется с вставками в USA-версии.</p>
+<h3 id="43">4.3. Переработка главного блока</h3>
+<p>Блок <code>0x154C–0x1B51</code> (1542 байта, ~38% кода банка 1) полностью различается. В USA-версии добавлены вставки в начале и внутри блока.</p>
+<h3 id="44-">4.4. Формат спрайт-таблиц</h3>
+<p>В USA-версии каждый спрайт-блок предварён байтом <code>00</code> — изменение формата таблицы (EU «плотно», USA с заголовком).</p>
+<h2 id="5-rom">5. Выбор базового ROM</h2>
+<p><strong>USA (<code>mp_u.a26</code>) — базовый ROM для реверса.</strong></p>
+<p>Обоснование:</p>
+<ul>
+<li>NTSC — оригинальная платформа (60 Гц, как аркадный оригинал).</li>
+<li>USA первична; EU собрана из USA (вставки в код, сдвиги таблиц).</li>
+<li>EU используется как secondary reference для PAL-специфики.</li>
+</ul>
+<h1 id="_2">Методология и инструменты</h1>
+<h2 id="1_1">1. Инструменты</h2>
+<table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>radare2</td>
+<td>Дизассемблирование, анализ кода</td>
+</tr>
+<tr>
+<td>Distella</td>
+<td>Дизассемблер 6502 для Atari 2600</td>
+</tr>
+<tr>
+<td>DASM</td>
+<td>Ассемблер 6502 (обратная сборка)</td>
+</tr>
+<tr>
+<td>Gopher2600</td>
+<td>Эмулятор Atari 2600 (динамическая проверка)</td>
+</tr>
+<tr>
+<td>ImageMagick</td>
+<td>Конвертация спрайтов</td>
+</tr>
+<tr>
+<td>ffmpeg</td>
+<td>Аудио/видео (вспомогательно)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-">2. Пайплайн реверс-инжиниринга</h2>
+<ol>
+<li><strong>Статический дизасм</strong> (radare2, Distella) → сырые листинги.</li>
+<li><strong>Аннотирование</strong> — комментарии, метки, блоки (JSON: <code>comments_bank0.json</code>, <code>comments_bank1.json</code>, <code>labels.json</code>).</li>
+<li><strong>Обратная сборка</strong> (DASM) — из аннотированных исходников в ROM.</li>
+<li><strong>Сверка byte-for-byte</strong> — собранный ROM совпадает с оригиналом.</li>
+<li><strong>Динамическая проверка</strong> (Gopher2600) — поведение, скриншоты.</li>
+</ol>
+<h2 id="3_1">3. Критерий корректности</h2>
+<p>Главный критерий — <strong>байт-в-байт совпадение</strong> сборки с оригинальным ROM:</p>
+<pre><code>build_rom.sh → cmp mp_u_rebuilt.a26 mp_u.a26 → IDENTICAL
+</code></pre>
+<p>Пока это условие выполняется, все аннотации и структура ROM корректны.</p>
+<h2 id="4">4. Скрипты сборки</h2>
+<table>
+<thead>
+<tr>
+<th>Скрипт</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/atari2600/rebuild/build_rom.sh</code></td>
+<td>Сборка ROM из <code>bank0.asm</code> + <code>bank1.asm</code> через DASM</td>
+</tr>
+<tr>
+<td><code>tools/atari2600/prep_banks.sh</code></td>
+<td>Разбиение ROM на 4K-банки</td>
+</tr>
+<tr>
+<td><code>tools/atari2600/sprite_viewer.py</code></td>
+<td>Просмотр спрайтов</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. Ограничения</h2>
+<ul>
+<li>ROM — 8K, класс F8 (2 банка × 4K). Переключение банков — через <code>$1FF8</code> / <code>$1FF9</code>.</li>
+<li>Публикация ROM-байтов ограничена (© Atari/Irem). В документации — только структура, адреса и минимально необходимые фрагменты.</li>
+</ul>
+<h1 id="rom">Архитектура ROM</h1>
+<h2 id="1_2">1. Общая структура</h2>
+<p>ROM <code>mp_u.a26</code> (Moon Patrol, Atari 2600, USA) — 8 КБ, класс F8 (2 банка по 4 КБ).</p>
+<table>
+<thead>
+<tr>
+<th>Банк</th>
+<th>File offset</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank 0</td>
+<td><code>0x0000–0x0FFF</code></td>
+<td>Init, zero-page, звук, BCD-арифметика</td>
+</tr>
+<tr>
+<td>Bank 1</td>
+<td><code>0x1000–0x1FFF</code></td>
+<td>Главный цикл, kernel-отрисовка, данные</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-rom_1">2. Идентификация ROM</h2>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Файл</td>
+<td><code>mp_u.a26</code></td>
+</tr>
+<tr>
+<td>Размер</td>
+<td>8192 байт (8K)</td>
+</tr>
+<tr>
+<td>Класс размера</td>
+<td>F8 (2 банка по 4K)</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>da012153f38b49a69abd65dd39bbcb0aa9697d323b413186f02ba628486ecb88</code></td>
+</tr>
+<tr>
+<td>MD5</td>
+<td><code>515046e3061b7b18aa3a551c3ae12673</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-6502">3. Векторы 6502</h2>
+<table>
+<thead>
+<tr>
+<th>Вектор</th>
+<th>Адрес</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NMI</td>
+<td><code>$0000</code></td>
+</tr>
+<tr>
+<td>RESET</td>
+<td><code>$F000</code></td>
+</tr>
+<tr>
+<td>IRQ</td>
+<td><code>$D803</code></td>
+</tr>
+</tbody>
+</table>
+<p>RESET <code>$F000</code> в диапазоне <code>$F000–$FFFF</code> — штатно для F8-конфигурации.</p>
+<h2 id="4_1">4. Карта памяти и переключение банков</h2>
+<h3 id="41-4k">4.1. Карта секций 4K</h3>
+<p>По данным ROM-анализа:</p>
+<table>
+<thead>
+<tr>
+<th>Диапазон</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$F000–$F0FF</code></td>
+<td>Инициализация, zero-page setup</td>
+</tr>
+<tr>
+<td><code>$F100–$FEFF</code></td>
+<td>Код + данные</td>
+</tr>
+<tr>
+<td><code>$FF00–$FFF9</code></td>
+<td>Таблицы, графика, звук</td>
+</tr>
+<tr>
+<td><code>$FFFA–$FFFF</code></td>
+<td>Векторы 6502 (NMI / RESET / IRQ)</td>
+</tr>
+</tbody>
+</table>
+<p>Точная карта — см. §5 (ключевые подпрограммы) и §6 (главный цикл).</p>
+<h3 id="42_1">4.2. Переключение банков</h3>
+<p>Анализ обращений к <code>$1FFx</code> (bank switching, эвристика):</p>
+<table>
+<thead>
+<tr>
+<th>Мишень</th>
+<th>Ссылок</th>
+<th>File offset (STA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$FFF8</code></td>
+<td>2</td>
+<td><code>0x1000</code>, <code>0x1FF2</code></td>
+</tr>
+<tr>
+<td><code>$FFF9</code></td>
+<td>1</td>
+<td><code>0x0FF2</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5_1">5. Ключевые подпрограммы</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Назначение</th>
+<th>Банк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$F54C</code></td>
+<td>Главный блок (sprite / score / logic)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>$F2DE</code></td>
+<td>Playfield kernel (ландшафт)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>$FD4D</code></td>
+<td>Core kernel (6 указателей, цикл)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>$F960</code></td>
+<td>Audio Channel 0 (AUDF0 / AUDC0 / AUDV0)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>$D200</code></td>
+<td>Audio Channel 1 (AUDF1 / AUDC1 / AUDV1)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>$DCA1</code></td>
+<td>InitAudio</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>$DCC8</code></td>
+<td>ClearAudioBuffer</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>$DBCC</code></td>
+<td>BCD-арифметика (счёт, таймер)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Вход в <code>$F2DE</code> — через fall-through из VBLANK; прямой <code>JSR</code>/<code>JMP</code> не обнаружен.</p>
+<h2 id="6-f54cf9a6">6. Главный игровой цикл ($F54C–$F9A6)</h2>
+<p>Главный игровой блок: 1115 байт кода, file offset <code>0x154C–0x19A6</code>. Плюс core kernel <code>$FD4D–$FD7F</code> (46 байт).</p>
+<table>
+<thead>
+<tr>
+<th>Область</th>
+<th>Диапазон</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>$F54C–$F5E6</code></td>
+<td>Sprite rendering loop (GRP0 / GRP1)</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>$F5EB–$F610</code></td>
+<td>Wrap + div16 (X-координаты)</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>$F625–$F6AF</code></td>
+<td>Player setup (цвета, RESP, HMP)</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>$F6AF–$F728</code></td>
+<td>Score display (6 цифр)</td>
+</tr>
+<tr>
+<td>E</td>
+<td><code>$F728–$F798</code></td>
+<td>Position update + clear RAM</td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>$F798–$F7E4</code></td>
+<td>X update + colors + flags</td>
+</tr>
+<tr>
+<td>G</td>
+<td><code>$F7E4–$F813</code></td>
+<td>HMOVE + RESP + REFP + VDELP</td>
+</tr>
+<tr>
+<td>H</td>
+<td><code>$F813–$F896</code></td>
+<td>Level init (биты 6/7 регистра <code>$AD</code>)</td>
+</tr>
+<tr>
+<td>I</td>
+<td><code>$F896–$F8FE</code></td>
+<td>Bullet trail + slot setup</td>
+</tr>
+<tr>
+<td>J</td>
+<td><code>$F8FE–$F92B</code></td>
+<td>Alt slot setup</td>
+</tr>
+<tr>
+<td>K</td>
+<td><code>$F92D–$F9A6</code></td>
+<td>Главная логика (input, animation, timer)</td>
+</tr>
+<tr>
+<td>L</td>
+<td><code>$F9A9–$FB51</code></td>
+<td>Таблицы данных (<code>$FB28</code>, <code>$FB3D</code>, <code>$FB41</code>, <code>$FB58</code> и др.)</td>
+</tr>
+<tr>
+<td>M</td>
+<td><code>$FD4D–$FD7F</code></td>
+<td>Core kernel (параметризованный рендер)</td>
+</tr>
+<tr>
+<td>N</td>
+<td><code>$F2E0–$F43F</code></td>
+<td>Playfield kernel (ландшафт, 3× PF0 / PF1 / PF2)</td>
+</tr>
+</tbody>
+</table>
+<p>Entry point: <code>$F54C</code> (байт <code>82</code> — NOP), фактический вход — <code>$F54D</code>.
+Exit: <code>$F9A6</code> = <code>JMP $FFF2</code> (forward-switch на Bank 0).</p>
+<h2 id="7-tia-">7. TIA-регистры</h2>
+<h3 id="71">7.1. Видео</h3>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Имя</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$02</code></td>
+<td>WSYNC</td>
+<td>Ожидание горизонтали</td>
+</tr>
+<tr>
+<td><code>$04</code></td>
+<td>NUSIZ0</td>
+<td>Размер игрока 0</td>
+</tr>
+<tr>
+<td><code>$05</code></td>
+<td>NUSIZ1</td>
+<td>Размер игрока 1</td>
+</tr>
+<tr>
+<td><code>$06</code></td>
+<td>COLUP0</td>
+<td>Цвет игрока 0</td>
+</tr>
+<tr>
+<td><code>$07</code></td>
+<td>COLUP1</td>
+<td>Цвет игрока 1</td>
+</tr>
+<tr>
+<td><code>$09</code></td>
+<td>COLUBK</td>
+<td>Цвет фона</td>
+</tr>
+<tr>
+<td><code>$0A</code></td>
+<td>CTRLPF</td>
+<td>Контроль playfield</td>
+</tr>
+<tr>
+<td><code>$0B</code></td>
+<td>REFP0</td>
+<td>Отражение игрока 0</td>
+</tr>
+<tr>
+<td><code>$0C</code></td>
+<td>REFP1</td>
+<td>Отражение игрока 1</td>
+</tr>
+<tr>
+<td><code>$0D–$0F</code></td>
+<td>PF0–PF2</td>
+<td>Playfield</td>
+</tr>
+<tr>
+<td><code>$10</code></td>
+<td>RESP0</td>
+<td>Позиция игрока 0</td>
+</tr>
+<tr>
+<td><code>$11</code></td>
+<td>RESP1</td>
+<td>Позиция игрока 1</td>
+</tr>
+<tr>
+<td><code>$12</code></td>
+<td>RESM0</td>
+<td>Позиция ракеты 0</td>
+</tr>
+<tr>
+<td><code>$13</code></td>
+<td>RESM1</td>
+<td>Позиция ракеты 1</td>
+</tr>
+<tr>
+<td><code>$1B</code></td>
+<td>GRP0</td>
+<td>Графика игрока 0</td>
+</tr>
+<tr>
+<td><code>$1C</code></td>
+<td>GRP1</td>
+<td>Графика игрока 1</td>
+</tr>
+<tr>
+<td><code>$1D</code></td>
+<td>ENAM0</td>
+<td>Включение ракеты 0</td>
+</tr>
+<tr>
+<td><code>$1E</code></td>
+<td>ENAM1</td>
+<td>Включение ракеты 1</td>
+</tr>
+<tr>
+<td><code>$1F</code></td>
+<td>ENABL</td>
+<td>Включение мяча</td>
+</tr>
+<tr>
+<td><code>$20</code></td>
+<td>HMP0</td>
+<td>Fine-tune игрока 0</td>
+</tr>
+<tr>
+<td><code>$21</code></td>
+<td>HMP1</td>
+<td>Fine-tune игрока 1</td>
+</tr>
+<tr>
+<td><code>$22</code></td>
+<td>HMM0</td>
+<td>Fine-tune ракеты 0</td>
+</tr>
+<tr>
+<td><code>$23</code></td>
+<td>HMM1</td>
+<td>Fine-tune ракеты 1</td>
+</tr>
+<tr>
+<td><code>$25</code></td>
+<td>VDELP0</td>
+<td>Вертикальная задержка игрока 0</td>
+</tr>
+<tr>
+<td><code>$26</code></td>
+<td>VDELP1</td>
+<td>Вертикальная задержка игрока 1</td>
+</tr>
+<tr>
+<td><code>$2A</code></td>
+<td>HMOVE</td>
+<td>Применить сдвиг</td>
+</tr>
+<tr>
+<td><code>$2B</code></td>
+<td>HMCLR</td>
+<td>Сброс сдвига</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72">7.2. Аудио</h3>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Имя</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$15</code></td>
+<td>AUDC0</td>
+</tr>
+<tr>
+<td><code>$16</code></td>
+<td>AUDC1</td>
+</tr>
+<tr>
+<td><code>$17</code></td>
+<td>AUDF0</td>
+</tr>
+<tr>
+<td><code>$18</code></td>
+<td>AUDF1</td>
+</tr>
+<tr>
+<td><code>$19</code></td>
+<td>AUDV0</td>
+</tr>
+<tr>
+<td><code>$1A</code></td>
+<td>AUDV1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-input">7.3. Input</h3>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Имя</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$0280</code></td>
+<td>SWCHA</td>
+</tr>
+<tr>
+<td><code>$0282</code></td>
+<td>SWCHB</td>
+</tr>
+<tr>
+<td><code>$0284</code></td>
+<td>INTIM</td>
+</tr>
+<tr>
+<td><code>$0296</code></td>
+<td>TIM64T</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-zero-page">8. Zero-page переменные</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$80/$81</code></td>
+<td>Y-счётчик строк / temp</td>
+</tr>
+<tr>
+<td><code>$82/$83</code></td>
+<td>Указатель на данные спрайта 1</td>
+</tr>
+<tr>
+<td><code>$84–$8F</code></td>
+<td>6 указателей для kernel <code>$FD4D</code></td>
+</tr>
+<tr>
+<td><code>$8A/$8C/$8E</code></td>
+<td>X-позиции 3 объектов</td>
+</tr>
+<tr>
+<td><code>$92/$93</code></td>
+<td>Скроллинг ландшафта</td>
+</tr>
+<tr>
+<td><code>$94/$95</code></td>
+<td>X игроков (после wrap)</td>
+</tr>
+<tr>
+<td><code>$96</code></td>
+<td>Счётчик</td>
+</tr>
+<tr>
+<td><code>$AC/$AD</code></td>
+<td>State / level (биты 6/7)</td>
+</tr>
+<tr>
+<td><code>$C9–$D8</code></td>
+<td>Аудио-буфер</td>
+</tr>
+<tr>
+<td><code>$D7</code></td>
+<td>Вертикальная позиция (высота)</td>
+</tr>
+<tr>
+<td><code>$E5</code></td>
+<td>Анимация (0–$BF)</td>
+</tr>
+<tr>
+<td><code>$E8/$E9</code></td>
+<td>Состояние врага (индекс / таймер)</td>
+</tr>
+<tr>
+<td><code>$EA/$EB</code></td>
+<td>Упакованные X-координаты (4 бита на объект)</td>
+</tr>
+<tr>
+<td><code>$EC</code></td>
+<td>Индекс таблицы <code>$FC5B</code></td>
+</tr>
+<tr>
+<td><code>$ED</code></td>
+<td>Счёт (hex: <code>$ED&gt;&gt;4 + $ED&amp;0F</code>)</td>
+</tr>
+<tr>
+<td><code>$EE</code></td>
+<td>Флаги</td>
+</tr>
+<tr>
+<td><code>$EF</code></td>
+<td>Цвет / флаг игрока</td>
+</tr>
+<tr>
+<td><code>$F5–$F9</code></td>
+<td>Input (кнопки)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9">9. Таблицы данных</h2>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Адреса</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Графика</td>
+<td><code>$FB58</code> (UFO), <code>$FDD6</code> (луноход), <code>$FC5B</code> (цифры счёта)</td>
+</tr>
+<tr>
+<td>Звук (Channel 0)</td>
+<td><code>$FCEF</code>, <code>$FB28</code></td>
+</tr>
+<tr>
+<td>Звук (Channel 1)</td>
+<td><code>$DF35</code>, <code>$DF78</code>, <code>$DF6D</code>, <code>$DFA6</code></td>
+</tr>
+<tr>
+<td>Логика</td>
+<td><code>$FB28–$FB58</code> (скорости / смещения), <code>$FE04</code> (цвета игроков)</td>
+</tr>
+<tr>
+<td>Конфиг</td>
+<td><code>$FE00</code> (CTRLPF, цвета)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10">10. Бонусные жизни (пороги счёта)</h2>
+<p>Пороги в старшем байте счёта:</p>
+<table>
+<thead>
+<tr>
+<th>Условие</th>
+<th>Порог</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CMP #$01</code></td>
+<td>10 000 очков</td>
+</tr>
+<tr>
+<td><code>CMP #$03</code></td>
+<td>30 000 очков (адрес <code>$FA70</code>)</td>
+</tr>
+<tr>
+<td><code>CMP #$05</code></td>
+<td>50 000 очков</td>
+</tr>
+</tbody>
+</table>
+<p>При достижении порога — инкремент счётчика жизней (Zero-Page) и, предположительно, звуковой сигнал.</p>
+<h1 id="_3">Карта кода и подпрограммы</h1>
+<h2 id="1_3">1. Банки и векторы</h2>
+<table>
+<thead>
+<tr>
+<th>Банк</th>
+<th>File offset</th>
+<th>NMI</th>
+<th>RESET</th>
+<th>IRQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank 0</td>
+<td><code>0x0000–0x0FFF</code></td>
+<td><code>$0000</code></td>
+<td><code>$F003</code></td>
+<td><code>$FFF0</code></td>
+</tr>
+<tr>
+<td>Bank 1</td>
+<td><code>0x1000–0x1FFF</code></td>
+<td><code>$0000</code></td>
+<td><code>$F000</code></td>
+<td><code>$D803</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>$FFF0</code> (Bank 0 IRQ) содержит байт <code>00</code> (BRK) — безопасный обработчик.</p>
+<h2 id="2-boot-flow">2. Boot flow</h2>
+<ol>
+<li>Power-on → Bank 0 (стандарт F8).</li>
+<li>PC = RESET Bank 0 = <code>$F003</code>.</li>
+<li>Init: <code>SEI; CLD; LDX #$FF; LDA #$00; STA $02,X; ...</code> — до <code>$F04E</code>.</li>
+<li><code>$F04E</code>: <code>LDA #$80; STA $AB; JMP $F0CB</code>.</li>
+<li><code>$F0CB</code>: продолжение init — <code>JSR $DCC8; STA $AD; ...</code></li>
+<li>Далее — работа с портами, zero-page init.</li>
+<li>Переключение в Bank 1 — см. §3.</li>
+</ol>
+<h2 id="3_2">3. Переключение банков</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Сайт (Bank 1)</th>
+<th>Код</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>$F000</code> (Bank 1)</td>
+<td><code>STA $FFF8</code></td>
+<td>switch → Bank 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>$FFF2</code> (Bank 1)</td>
+<td><code>STA $FFF8; JMP $F9A9</code></td>
+<td>forward → Bank 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>$FFF2</code> (Bank 0)</td>
+<td><code>STA $FFF9; JMP $D01F</code></td>
+<td>reverse → Bank 1</td>
+</tr>
+</tbody>
+</table>
+<p>Симметрия: обе подпрограммы switch на <code>$FFF2</code> в своих банках — стандартный long-call pattern F8.</p>
+<h2 id="4_2">4. Ключевые подпрограммы</h2>
+<h3 id="bank-0">Bank 0</h3>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$F000–$F04E</code></td>
+<td>Init (zero-page clear, стек, копирование)</td>
+</tr>
+<tr>
+<td><code>$F0CB</code></td>
+<td>Продолжение init (<code>JSR $DCC8</code>, <code>STA $AD</code>, …)</td>
+</tr>
+<tr>
+<td><code>$DBCC</code></td>
+<td>BCD-арифметика (счёт, таймер)</td>
+</tr>
+<tr>
+<td><code>$D200</code></td>
+<td>Audio Channel 1 (AUDF1/AUDC1/AUDV1)</td>
+</tr>
+<tr>
+<td><code>$DCA1</code></td>
+<td>InitAudio</td>
+</tr>
+<tr>
+<td><code>$DCC8</code></td>
+<td>ClearAudioBuffer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bank-1">Bank 1</h3>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$F54C–$F9A6</code></td>
+<td>Главный игровой блок (1115 байт)</td>
+</tr>
+<tr>
+<td><code>$F2DE–$F43F</code></td>
+<td>Playfield kernel (ландшафт)</td>
+</tr>
+<tr>
+<td><code>$FD4D–$FD7F</code></td>
+<td>Core kernel (параметризованный рендер)</td>
+</tr>
+<tr>
+<td><code>$F960</code></td>
+<td>Audio Channel 0 (AUDF0/AUDC0/AUDV0)</td>
+</tr>
+<tr>
+<td><code>$FFF2</code></td>
+<td>Forward-switch stub → Bank 0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-f54cf9a6">5. Карта главного блока ($F54C–$F9A6)</h2>
+<p>Подробная карта областей A–N — см. главу «Архитектура ROM», §6.</p>
+<h2 id="6">6. Косвенный доступ к данным</h2>
+<p>Спрайт-таблицы читаются через <code>LDA ($80),Y</code> и <code>LDA ($82),Y</code> в <code>$F54F+</code>. Указатели <code>$80</code> / <code>$82</code> инициализируются в init.</p>
+<h2 id="7-zero-page">7. Zero-page (сводка)</h2>
+<p>Полная таблица — см. главу «Архитектура ROM», §8.</p>
+<h2 id="8">8. Связанные приложения</h2>
+<ul>
+<li>Приложение A — список патчей (100–133).</li>
+<li>Приложение B — таблица адресов <code>$DD00–$DFFF</code>.</li>
+</ul>
+<h1 id="_4">Графика</h1>
+<h1 id="tia">Звук (TIA)</h1>
+<h1 id="_5">Игровая механика</h1>
+<h1 id="dd00dfff">Данные уровней ($DD00–$DFFF)</h1>
+<h1 id="ld80e">Скрытый код LD80E</h1>
+<h1 id="_6">Верификация</h1>
+<h1 id="future-work">Future Work</h1>
+<h1 id="_7">Глоссарий</h1>
+</body>
+</html>
