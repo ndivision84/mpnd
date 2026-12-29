@@ -153,9 +153,39 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 <li><a href="#9_1">9. Правовая заметка</a></li>
 </ul>
 </li>
-<li><a href="#dd00dfff">Данные уровней ($DD00–$DFFF)</a></li>
-<li><a href="#ld80e">Скрытый код LD80E</a></li>
-<li><a href="#_10">Верификация</a></li>
+<li><a href="#dd00dfff">Данные уровней ($DD00–$DFFF)</a><ul>
+<li><a href="#1_6">1. Обзор</a></li>
+<li><a href="#2-dd00dd19">2. Карта препятствий ($DD00–$DD19)</a></li>
+<li><a href="#3-dd1add3b">3. Битовые маски и смещения ($DD1A–$DD3B)</a></li>
+<li><a href="#4-dd3cdd47">4. Координаты маркеров ($DD3C–$DD47)</a></li>
+<li><a href="#5-y-dd84dd9b">5. Y-позиции препятствий ($DD84–$DD9B)</a></li>
+<li><a href="#6-ddc5df34">6. Данные ландшафта ($DDC5–$DF34)</a></li>
+<li><a href="#7-df35dfe4">7. Звуковые таблицы ($DF35–$DFE4)</a></li>
+<li><a href="#8-e4">8. Логика перехода между сегментами ($E4)</a></li>
+<li><a href="#9_2">9. Связанные приложения</a></li>
+</ul>
+</li>
+<li><a href="#ld80e">Скрытый код LD80E</a><ul>
+<li><a href="#1_7">1. Что это</a></li>
+<li><a href="#2">2. Почему был «скрыт»</a></li>
+<li><a href="#3_4">3. Как восстановлен</a></li>
+<li><a href="#4_3">4. Функциональная структура</a></li>
+<li><a href="#5_3">5. Ключевые структуры данных</a></li>
+<li><a href="#6_2">6. Сохранение в сборке</a></li>
+<li><a href="#7">7. Правовая заметка</a></li>
+</ul>
+</li>
+<li><a href="#_10">Верификация</a><ul>
+<li><a href="#1_8">1. Цель</a></li>
+<li><a href="#2_1">2. Метод</a></li>
+<li><a href="#3-bank-0-org">3. Ключевая находка: Bank 0 ORG</a></li>
+<li><a href="#4_4">4. Результат</a></li>
+<li><a href="#5_4">5. Верификация аннотаций</a></li>
+<li><a href="#6-bank-1">6. Аудит Bank 1</a></li>
+<li><a href="#7_1">7. Публикация листингов</a></li>
+<li><a href="#8_2">8. Правовая заметка</a></li>
+</ul>
+</li>
 <li><a href="#future-work">Future Work</a></li>
 <li><a href="#_11">Глоссарий</a></li>
 </ul>
@@ -1794,8 +1824,258 @@ $F72B: CMP #$A0      ; Сравниваем с 160 (ширина экрана)
 <h2 id="9_1">9. Правовая заметка</h2>
 <p>Документ содержит структуру кода и данные (адреса, таблицы, назначение). ROM © Atari / Irem.</p>
 <h1 id="dd00dfff">Данные уровней ($DD00–$DFFF)</h1>
+<h2 id="1_6">1. Обзор</h2>
+<p>Диапазон <code>$DD00–$DFFF</code> (Bank 0) содержит все данные для отрисовки уровней и управления препятствиями.</p>
+<h2 id="2-dd00dd19">2. Карта препятствий ($DD00–$DD19)</h2>
+<p>26 байт, по одному на сегмент (A–Z). Управляется переменной <code>$E4</code> (счётчик сегментов).</p>
+<table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Тип</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code></td>
+<td>Пусто</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>Камень</td>
+</tr>
+<tr>
+<td><code>02</code></td>
+<td>Кратер</td>
+</tr>
+<tr>
+<td><code>03</code></td>
+<td>Мина</td>
+</tr>
+<tr>
+<td><code>08</code></td>
+<td>Танк / машина</td>
+</tr>
+</tbody>
+</table>
+<p>Контрольные сегменты: <strong>F (индекс 5) = <code>02</code> (кратер)</strong>, <strong>M (индекс 12) = <code>08</code> (танк)</strong>.</p>
+<h2 id="3-dd1add3b">3. Битовые маски и смещения ($DD1A–$DD3B)</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$DD1A</code></td>
+<td>Смещения по X (<code>01, FF, FF, FE, …</code>)</td>
+</tr>
+<tr>
+<td><code>$DD20</code></td>
+<td>Битовые маски (<code>80, 20, 40, 10, …</code>); используются в <code>LD80E</code> как <code>AND $DD20,Y</code></td>
+</tr>
+<tr>
+<td><code>$DD28</code></td>
+<td>Маски для коллизий</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-dd3cdd47">4. Координаты маркеров ($DD3C–$DD47)</h2>
+<p><code>14 28 3C 50 68</code> — X-позиции (20, 40, 60, 80, 104), где появляются маркеры прогресса (Gauge).</p>
+<h2 id="5-y-dd84dd9b">5. Y-позиции препятствий ($DD84–$DD9B)</h2>
+<p><code>1B 23 29 2F 37 3F 45 4B 51</code> — Y-координаты объектов на дороге (проверка коллизий в <code>LD80E</code>).</p>
+<h2 id="6-ddc5df34">6. Данные ландшафта ($DDC5–$DF34)</h2>
+<p>~367 байт. Сырые данные для Playfield Kernel (<code>LF2DE</code>) — загружаются в стек и рисуют холмы/дорогу.</p>
+<h2 id="7-df35dfe4">7. Звуковые таблицы ($DF35–$DFE4)</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$DF35</code></td>
+<td>Громкость (AUDV1)</td>
+</tr>
+<tr>
+<td><code>$DF6D</code></td>
+<td>Тип сигнала (AUDC1)</td>
+</tr>
+<tr>
+<td><code>$DF78</code></td>
+<td>Частота (AUDF1)</td>
+</tr>
+<tr>
+<td><code>$DFA6</code></td>
+<td>Частота мотора</td>
+</tr>
+</tbody>
+</table>
+<p>Подробнее — см. главу «Звук (TIA)».</p>
+<h2 id="8-e4">8. Логика перехода между сегментами ($E4)</h2>
+<p>В коде <code>$D2A0</code> (Bank 0) переменная <code>$E4</code> инкрементируется при прохождении маркера. Проверка <code>CMP #$19</code> (25) не даёт выйти за пределы 26 сегментов.</p>
+<h2 id="9_2">9. Связанные приложения</h2>
+<ul>
+<li>Приложение B — таблица адресов <code>$DD00–$DFFF</code> (полная).</li>
+</ul>
 <h1 id="ld80e">Скрытый код LD80E</h1>
+<h2 id="1_7">1. Что это</h2>
+<p>Фрагмент кода в Bank 0: <strong><code>$D80E–$DBAB</code></strong>, ~926 байт. По функциональности — <strong>Game Loop / VBLANK Update</strong>: обработка ввода, скроллинг, коллизии, обновление объектов.</p>
+<h2 id="2">2. Почему был «скрыт»</h2>
+<p>При дизассемблировании Distella пометила этот блок как <code>.byte</code> (данные), потому что не смогла отследить косвенный переход:</p>
+<pre><code>LD7FB → JMP.ind ($0080)
+</code></pre>
+<p>Косвенный переход через zero-page указатель <code>$0080</code> — линейный анализ Distella не мог пройти дальше по этому пути.</p>
+<h2 id="3_4">3. Как восстановлен</h2>
+<p>Дизассемблирование через <strong>radare2</strong> (рекурсивный анализ с обходом indirect-переходов). Результат — валидный 6502-код.</p>
+<h2 id="4_3">4. Функциональная структура</h2>
+<table>
+<thead>
+<tr>
+<th>Область</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$D80E–$D87B</code></td>
+<td>Обработка ввода (input flags <code>$F5</code>, <code>$F6</code>)</td>
+</tr>
+<tr>
+<td><code>$D87B–$D8A4</code></td>
+<td>Скроллинг (16-bit shift: <code>$D0/$D1</code>)</td>
+</tr>
+<tr>
+<td><code>$D8C0–$D98C</code></td>
+<td>Главный диспетчер по состоянию <code>$AD</code>; логика игры</td>
+</tr>
+<tr>
+<td><code>$D991–$D9DA</code></td>
+<td>Сортировка объектов (<code>$89/$8C</code>)</td>
+</tr>
+<tr>
+<td><code>$D9DF–$DAB2</code></td>
+<td>Циклы коллизий / обновления объектов</td>
+</tr>
+<tr>
+<td><code>$DABA–$DAC7</code></td>
+<td>Итерация по 6 объектам (<code>$FA–$FF</code>)</td>
+</tr>
+<tr>
+<td><code>$DAC7–$DB56</code></td>
+<td>Обработка кнопки огня</td>
+</tr>
+<tr>
+<td><code>$DB59–$DB91</code></td>
+<td>Отслеживание врагов / препятствий</td>
+</tr>
+<tr>
+<td><code>$DB91–$DBAB</code></td>
+<td>Логика прогресса уровня (<code>$E4</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5_3">5. Ключевые структуры данных</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$FA–$FF</code></td>
+<td>Флаги состояния 6 объектов</td>
+</tr>
+<tr>
+<td><code>$89–$8C</code></td>
+<td>X-координаты объектов (до 4)</td>
+</tr>
+<tr>
+<td><code>$A1</code>, <code>$A4</code></td>
+<td>Индексы отсортированных объектов</td>
+</tr>
+<tr>
+<td><code>$CE–$D1</code></td>
+<td>32-битный массив масок</td>
+</tr>
+<tr>
+<td><code>$D0/$D1</code></td>
+<td>16-bit scroll buffer</td>
+</tr>
+<tr>
+<td><code>$E4</code></td>
+<td>Счётчик сегментов (0–25)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6_2">6. Сохранение в сборке</h2>
+<p>Для byte-for-byte rebuild блок <code>$D80E–$DBAB</code> <strong>остаётся в <code>bank0.asm</code> как <code>.byte</code></strong> — так его маркирует Distella. Это не мешает верификации (ROM совпадает), но полный дизасм — только в данном документе / в репозитории.</p>
+<p>См. полный листинг: <code>docs/atari2600/hidden_code_d80e.md</code>.</p>
+<h2 id="7">7. Правовая заметка</h2>
+<p>Код восстановлен в рамках разрешённого реверса ROM. ROM © Atari / Irem.</p>
 <h1 id="_10">Верификация</h1>
+<h2 id="1_8">1. Цель</h2>
+<p>Доказать корректность реверс-инжиниринга: собранный из исходников ROM совпадает с оригиналом <strong>байт в байт</strong>.</p>
+<h2 id="2_1">2. Метод</h2>
+<ol>
+<li>Дизассемблирование ROM (<code>mp_u.a26</code>) через Distella v3.02 → 2 банка.</li>
+<li>Конвертация листингов в формат DASM.</li>
+<li>Сборка через DASM 2.20.18.</li>
+<li>Паддинг банков до 4096 байт (склейка Python-скриптом).</li>
+<li>Сравнение через <code>cmp</code>.</li>
+</ol>
+<h2 id="3-bank-0-org">3. Ключевая находка: Bank 0 ORG</h2>
+<p>При дизассемблировании Distella определила базу Bank 0 как <strong><code>$D000</code></strong> (из-за вектора RESET, указывающего на <code>$D003</code>). На реальном железе Bank 0 отображается на <strong><code>$F000</code></strong>.</p>
+<ul>
+<li>Принудительный <code>ORG $F000</code> → DASM пересчитывает все абсолютные адреса (+$2000) → ROM <strong>не совпадает</strong>.</li>
+<li><strong>Решение:</strong> оставить <code>ORG $D000</code> для Bank 0 (как сгенерировала Distella). Тогда все <code>JMP</code> / <code>JSR</code> указывают на правильные физические адреса оригинального ROM.</li>
+</ul>
+<h2 id="4_4">4. Результат</h2>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Оригинал</td>
+<td><code>mp_u.a26</code>, 8192 байт, SHA-256 <code>da012153…ecb88</code></td>
+</tr>
+<tr>
+<td>Пересборка</td>
+<td><code>mp_u_rebuilt.a26</code>, 8192 байт</td>
+</tr>
+<tr>
+<td>Проверка</td>
+<td><code>cmp -s</code> → <strong>0 различий</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5_4">5. Верификация аннотаций</h2>
+<ul>
+<li>33 патча (<code>patch_100…patch_133</code>) — последовательные улучшения аннотаций.</li>
+<li>JSON-метки и комментарии (<code>comments_bank0.json</code>, <code>comments_bank1.json</code>, <code>labels.json</code>) — итоговые аннотации.</li>
+<li>Каждый патч проверялся пересборкой → byte-for-byte.</li>
+</ul>
+<h2 id="6-bank-1">6. Аудит Bank 1</h2>
+<p>Проведён отдельный аудит Bank 1 на предмет скрытого кода (по аналогии с LD80E). <strong>Скрытого кода не обнаружено</strong>.</p>
+<h2 id="7_1">7. Публикация листингов</h2>
+<p>С 28.12.2026 получено разрешение на публикацию листингов:</p>
+<ul>
+<li><code>tools/atari2600/rebuild/bank0.asm</code></li>
+<li><code>tools/atari2600/rebuild/bank1.asm</code></li>
+</ul>
+<p>Коммит <code>e3af849</code> (29.12.2026) — listings в <code>origin/main</code>.</p>
+<h2 id="8_2">8. Правовая заметка</h2>
+<p>ROM © Atari / Irem. Публикация листингов разрешена по индивидуальной договорённости (2026-12-28). Скрипт <code>build_rom.sh</code> не содержит ROM-байтов.</p>
 <h1 id="future-work">Future Work</h1>
 <h1 id="_11">Глоссарий</h1>
 </body>
