@@ -33,11 +33,19 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 <h1>Технический отчёт: Moon Patrol Atari 2600</h1>
 <nav class="toc"><div class="toc">
 <ul>
-<li><a href="#_1">Введение</a></li>
+<li><a href="#_1">Введение</a><ul>
+<li><a href="#1">1. Объект</a></li>
+<li><a href="#2">2. Цель</a></li>
+<li><a href="#3">3. Метод</a></li>
+<li><a href="#4">4. Результат</a></li>
+<li><a href="#5">5. Структура отчёта</a></li>
+<li><a href="#6">6. Связанные ресурсы</a></li>
+</ul>
+</li>
 <li><a href="#moon-patrol-atari-2600">Контекст: Moon Patrol на Atari 2600</a><ul>
-<li><a href="#1">1. Игра</a></li>
+<li><a href="#1_1">1. Игра</a></li>
 <li><a href="#2-rom">2. Версии ROM</a></li>
-<li><a href="#3">3. Объём различий</a></li>
+<li><a href="#3_1">3. Объём различий</a></li>
 <li><a href="#4-bank-1">4. Характер различий (Bank 1)</a><ul>
 <li><a href="#41-pal-ntsc-">4.1. PAL / NTSC-специфика</a></li>
 <li><a href="#42">4.2. Сдвиги таблиц</a></li>
@@ -49,23 +57,23 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </ul>
 </li>
 <li><a href="#_2">Методология и инструменты</a><ul>
-<li><a href="#1_1">1. Инструменты</a></li>
+<li><a href="#1_2">1. Инструменты</a></li>
 <li><a href="#2-">2. Пайплайн реверс-инжиниринга</a></li>
-<li><a href="#3_1">3. Критерий корректности</a></li>
-<li><a href="#4">4. Скрипты сборки</a></li>
-<li><a href="#5">5. Ограничения</a></li>
+<li><a href="#3_2">3. Критерий корректности</a></li>
+<li><a href="#4_1">4. Скрипты сборки</a></li>
+<li><a href="#5_1">5. Ограничения</a></li>
 </ul>
 </li>
 <li><a href="#rom">Архитектура ROM</a><ul>
-<li><a href="#1_2">1. Общая структура</a></li>
+<li><a href="#1_3">1. Общая структура</a></li>
 <li><a href="#2-rom_1">2. Идентификация ROM</a></li>
 <li><a href="#3-6502">3. Векторы 6502</a></li>
-<li><a href="#4_1">4. Карта памяти и переключение банков</a><ul>
+<li><a href="#4_2">4. Карта памяти и переключение банков</a><ul>
 <li><a href="#41-4k">4.1. Карта секций 4K</a></li>
 <li><a href="#42_1">4.2. Переключение банков</a></li>
 </ul>
 </li>
-<li><a href="#5_1">5. Ключевые подпрограммы</a></li>
+<li><a href="#5_2">5. Ключевые подпрограммы</a></li>
 <li><a href="#6-f54cf9a6">6. Главный игровой цикл ($F54C–$F9A6)</a></li>
 <li><a href="#7-tia-">7. TIA-регистры</a><ul>
 <li><a href="#71">7.1. Видео</a></li>
@@ -79,24 +87,24 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </ul>
 </li>
 <li><a href="#_3">Карта кода и подпрограммы</a><ul>
-<li><a href="#1_3">1. Банки и векторы</a></li>
+<li><a href="#1_4">1. Банки и векторы</a></li>
 <li><a href="#2-boot-flow">2. Boot flow</a></li>
-<li><a href="#3_2">3. Переключение банков</a></li>
-<li><a href="#4_2">4. Ключевые подпрограммы</a><ul>
+<li><a href="#3_3">3. Переключение банков</a></li>
+<li><a href="#4_3">4. Ключевые подпрограммы</a><ul>
 <li><a href="#bank-0">Bank 0</a></li>
 <li><a href="#bank-1">Bank 1</a></li>
 </ul>
 </li>
 <li><a href="#5-f54cf9a6">5. Карта главного блока ($F54C–$F9A6)</a></li>
-<li><a href="#6">6. Косвенный доступ к данным</a></li>
+<li><a href="#6_1">6. Косвенный доступ к данным</a></li>
 <li><a href="#7-zero-page">7. Zero-page (сводка)</a></li>
 <li><a href="#8">8. Связанные приложения</a></li>
 </ul>
 </li>
 <li><a href="#_4">Графика</a><ul>
-<li><a href="#1_4">1. Расположение графических данных</a></li>
+<li><a href="#1_5">1. Расположение графических данных</a></li>
 <li><a href="#2-fe00">2. Цвета и конфигурация ($FE00)</a></li>
-<li><a href="#3_3">3. Типы врагов и цвета</a></li>
+<li><a href="#3_4">3. Типы врагов и цвета</a></li>
 <li><a href="#4-fb58fc4e">4. Спрайт-атлас ($FB58–$FC4E)</a><ul>
 <li><a href="#41-moon-fb58fb77">4.1. Шрифт стартового экрана «MOON» ($FB58–$FB77)</a></li>
 <li><a href="#42-ufo-fb78fb90">4.2. UFO ($FB78–$FB90)</a></li>
@@ -124,12 +132,12 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </ul>
 </li>
 <li><a href="#4-bcd-dbcc">4. BCD-арифметика ($DBCC)</a></li>
-<li><a href="#5_2">5. Дампы таблиц</a></li>
-<li><a href="#6_1">6. Правовая заметка</a></li>
+<li><a href="#5_3">5. Дампы таблиц</a></li>
+<li><a href="#6_2">6. Правовая заметка</a></li>
 </ul>
 </li>
 <li><a href="#_5">Игровая механика</a><ul>
-<li><a href="#1_5">1. Таблица очков</a><ul>
+<li><a href="#1_6">1. Таблица очков</a><ul>
 <li><a href="#_6">Прыжки</a></li>
 <li><a href="#_7">Выстрелы</a></li>
 <li><a href="#_8">Бонусы за курс</a></li>
@@ -154,7 +162,7 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </ul>
 </li>
 <li><a href="#dd00dfff">Данные уровней ($DD00–$DFFF)</a><ul>
-<li><a href="#1_6">1. Обзор</a></li>
+<li><a href="#1_7">1. Обзор</a></li>
 <li><a href="#2-dd00dd19">2. Карта препятствий ($DD00–$DD19)</a></li>
 <li><a href="#3-dd1add3b">3. Битовые маски и смещения ($DD1A–$DD3B)</a></li>
 <li><a href="#4-dd3cdd47">4. Координаты маркеров ($DD3C–$DD47)</a></li>
@@ -166,35 +174,167 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </ul>
 </li>
 <li><a href="#ld80e">Скрытый код LD80E</a><ul>
-<li><a href="#1_7">1. Что это</a></li>
-<li><a href="#2">2. Почему был «скрыт»</a></li>
-<li><a href="#3_4">3. Как восстановлен</a></li>
-<li><a href="#4_3">4. Функциональная структура</a></li>
-<li><a href="#5_3">5. Ключевые структуры данных</a></li>
-<li><a href="#6_2">6. Сохранение в сборке</a></li>
+<li><a href="#1_8">1. Что это</a></li>
+<li><a href="#2_1">2. Почему был «скрыт»</a></li>
+<li><a href="#3_5">3. Как восстановлен</a></li>
+<li><a href="#4_4">4. Функциональная структура</a></li>
+<li><a href="#5_4">5. Ключевые структуры данных</a></li>
+<li><a href="#6_3">6. Сохранение в сборке</a></li>
 <li><a href="#7">7. Правовая заметка</a></li>
 </ul>
 </li>
 <li><a href="#_10">Верификация</a><ul>
-<li><a href="#1_8">1. Цель</a></li>
-<li><a href="#2_1">2. Метод</a></li>
+<li><a href="#1_9">1. Цель</a></li>
+<li><a href="#2_2">2. Метод</a></li>
 <li><a href="#3-bank-0-org">3. Ключевая находка: Bank 0 ORG</a></li>
-<li><a href="#4_4">4. Результат</a></li>
-<li><a href="#5_4">5. Верификация аннотаций</a></li>
+<li><a href="#4_5">4. Результат</a></li>
+<li><a href="#5_5">5. Верификация аннотаций</a></li>
 <li><a href="#6-bank-1">6. Аудит Bank 1</a></li>
 <li><a href="#7_1">7. Публикация листингов</a></li>
 <li><a href="#8_2">8. Правовая заметка</a></li>
 </ul>
 </li>
-<li><a href="#future-work">Future Work</a></li>
-<li><a href="#_11">Глоссарий</a></li>
+<li><a href="#future-work">Future Work</a><ul>
+<li><a href="#1_10">1. Визуальная верификация уровней</a></li>
+<li><a href="#2_3">2. Извлечение спрайтов</a></li>
+<li><a href="#3-poke-">3. Справочник POKE-адресов</a></li>
+<li><a href="#4_6">4. Книга</a></li>
+<li><a href="#5_6">5. Правовая заметка</a></li>
+</ul>
+</li>
+<li><a href="#a-100133">Приложение A — Список патчей (100–133)</a><ul>
+<li><a href="#_11">Правовая заметка</a></li>
+</ul>
+</li>
+<li><a href="#b-dd00dfff">Приложение B — Таблица адресов $DD00–$DFFF</a><ul>
+<li><a href="#1_11">1. Карта препятствий и вспомогательные таблицы</a></li>
+<li><a href="#2-bank-0-channel-1">2. Звуковые таблицы (Bank 0, Channel 1)</a></li>
+<li><a href="#3_6">3. Промежутки</a></li>
+<li><a href="#4_7">4. Ссылки</a></li>
+</ul>
+</li>
+<li><a href="#_12">Глоссарий</a><ul>
+<li><a href="#a">A</a></li>
+<li><a href="#b">B</a></li>
+<li><a href="#d">D</a></li>
+<li><a href="#f">F</a></li>
+<li><a href="#g">G</a></li>
+<li><a href="#h">H</a></li>
+<li><a href="#i">I</a></li>
+<li><a href="#k">K</a></li>
+<li><a href="#l">L</a></li>
+<li><a href="#n">N</a></li>
+<li><a href="#p">P</a></li>
+<li><a href="#r">R</a></li>
+<li><a href="#s">S</a></li>
+<li><a href="#t">T</a></li>
+<li><a href="#v">V</a></li>
+<li><a href="#w">W</a></li>
+<li><a href="#z">Z</a></li>
+<li><a href="#6_4">6</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </nav>
 <hr>
 <h1 id="_1">Введение</h1>
+<h2 id="1">1. Объект</h2>
+<p>Moon Patrol — аркадная игра (Irem, 1982). Порт для Atari 2600 — Atari, 1983.
+Реверс-инжиниринг выполнен для USA-версии ROM (<code>mp_u.a26</code>): 8192 байт, класс F8 (2 банка × 4 КБ), SHA-256 <code>da012153…ecb88</code>.</p>
+<h2 id="2">2. Цель</h2>
+<p>Полный реверс ROM: восстановление архитектуры, кода, данных и логики.
+Главный критерий корректности — <strong>байт-в-байт совпадение</strong> обратной сборки с оригиналом.</p>
+<h2 id="3">3. Метод</h2>
+<ul>
+<li>Статический дизасм: Distella, radare2.</li>
+<li>Аннотирование: комментарии, метки, блоки.</li>
+<li>Обратная сборка: DASM (<code>bank0.asm</code> + <code>bank1.asm</code>).</li>
+<li>Сверка: <code>cmp</code> с оригиналом ROM → <strong>0 различий</strong>.</li>
+<li>Динамическая проверка: Gopher2600.</li>
+</ul>
+<h2 id="4">4. Результат</h2>
+<ul>
+<li><strong>Статика</strong>: 100% кода идентифицировано (Bank 0 + Bank 1).</li>
+<li><strong>Byte-for-byte</strong>: собранный ROM совпадает с оригиналом.</li>
+<li><strong>Аннотации</strong>: ~95% (все подпрограммы и таблицы).</li>
+<li><strong>Документация</strong>: 12 глав + 3 приложения.</li>
+</ul>
+<h2 id="5">5. Структура отчёта</h2>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Содержание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Контекст: Moon Patrol 2600, версии EU/USA</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Методология и инструменты</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Архитектура ROM: банки, векторы, карта</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Карта кода и подпрограммы</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Графика: спрайты, шрифты</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Звук (TIA): таблицы и логика</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Игровая механика: очки, режимы, 26 сегментов</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Данные уровней ($DD00–$DFFF)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Скрытый код LD80E</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Верификация (byte-for-byte proof)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Future Work</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Список патчей (100–133)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Таблица адресов $DD00–$DFFF</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Глоссарий</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. Связанные ресурсы</h2>
+<ul>
+<li>Репозиторий: github.com/ndivision84/mpnd</li>
+<li>Листинги: <code>tools/atari2600/rebuild/bank0.asm</code>, <code>bank1.asm</code> (публикуются с 28.12.2026)</li>
+<li>Сайт: darkthrone.mooo.com/mpnd/</li>
+</ul>
 <h1 id="moon-patrol-atari-2600">Контекст: Moon Patrol на Atari 2600</h1>
-<h2 id="1">1. Игра</h2>
+<h2 id="1_1">1. Игра</h2>
 <p>Moon Patrol — аркадная игра (Irem, 1982). Порт для Atari 2600 (Atari, 1983).</p>
 <h2 id="2-rom">2. Версии ROM</h2>
 <table>
@@ -228,7 +368,7 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </tr>
 </tbody>
 </table>
-<h2 id="3">3. Объём различий</h2>
+<h2 id="3_1">3. Объём различий</h2>
 <p>Всего различающихся байт: <strong>1735 (21.2%)</strong>.</p>
 <table>
 <thead>
@@ -296,7 +436,7 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 <li>EU используется как secondary reference для PAL-специфики.</li>
 </ul>
 <h1 id="_2">Методология и инструменты</h1>
-<h2 id="1_1">1. Инструменты</h2>
+<h2 id="1_2">1. Инструменты</h2>
 <table>
 <thead>
 <tr>
@@ -339,12 +479,12 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 <li><strong>Сверка byte-for-byte</strong> — собранный ROM совпадает с оригиналом.</li>
 <li><strong>Динамическая проверка</strong> (Gopher2600) — поведение, скриншоты.</li>
 </ol>
-<h2 id="3_1">3. Критерий корректности</h2>
+<h2 id="3_2">3. Критерий корректности</h2>
 <p>Главный критерий — <strong>байт-в-байт совпадение</strong> сборки с оригинальным ROM:</p>
 <pre><code>build_rom.sh → cmp mp_u_rebuilt.a26 mp_u.a26 → IDENTICAL
 </code></pre>
 <p>Пока это условие выполняется, все аннотации и структура ROM корректны.</p>
-<h2 id="4">4. Скрипты сборки</h2>
+<h2 id="4_1">4. Скрипты сборки</h2>
 <table>
 <thead>
 <tr>
@@ -367,13 +507,13 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </tr>
 </tbody>
 </table>
-<h2 id="5">5. Ограничения</h2>
+<h2 id="5_1">5. Ограничения</h2>
 <ul>
 <li>ROM — 8K, класс F8 (2 банка × 4K). Переключение банков — через <code>$1FF8</code> / <code>$1FF9</code>.</li>
 <li>Публикация ROM-байтов ограничена (© Atari/Irem). В документации — только структура, адреса и минимально необходимые фрагменты.</li>
 </ul>
 <h1 id="rom">Архитектура ROM</h1>
-<h2 id="1_2">1. Общая структура</h2>
+<h2 id="1_3">1. Общая структура</h2>
 <p>ROM <code>mp_u.a26</code> (Moon Patrol, Atari 2600, USA) — 8 КБ, класс F8 (2 банка по 4 КБ).</p>
 <table>
 <thead>
@@ -451,7 +591,7 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </tbody>
 </table>
 <p>RESET <code>$F000</code> в диапазоне <code>$F000–$FFFF</code> — штатно для F8-конфигурации.</p>
-<h2 id="4_1">4. Карта памяти и переключение банков</h2>
+<h2 id="4_2">4. Карта памяти и переключение банков</h2>
 <h3 id="41-4k">4.1. Карта секций 4K</h3>
 <p>По данным ROM-анализа:</p>
 <table>
@@ -504,7 +644,7 @@ hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
 </tr>
 </tbody>
 </table>
-<h2 id="5_1">5. Ключевые подпрограммы</h2>
+<h2 id="5_2">5. Ключевые подпрограммы</h2>
 <table>
 <thead>
 <tr>
@@ -992,7 +1132,7 @@ Exit: <code>$F9A6</code> = <code>JMP $FFF2</code> (forward-switch на Bank 0).<
 </table>
 <p>При достижении порога — инкремент счётчика жизней (Zero-Page) и, предположительно, звуковой сигнал.</p>
 <h1 id="_3">Карта кода и подпрограммы</h1>
-<h2 id="1_3">1. Банки и векторы</h2>
+<h2 id="1_4">1. Банки и векторы</h2>
 <table>
 <thead>
 <tr>
@@ -1031,7 +1171,7 @@ Exit: <code>$F9A6</code> = <code>JMP $FFF2</code> (forward-switch на Bank 0).<
 <li>Далее — работа с портами, zero-page init.</li>
 <li>Переключение в Bank 1 — см. §3.</li>
 </ol>
-<h2 id="3_2">3. Переключение банков</h2>
+<h2 id="3_3">3. Переключение банков</h2>
 <table>
 <thead>
 <tr>
@@ -1063,7 +1203,7 @@ Exit: <code>$F9A6</code> = <code>JMP $FFF2</code> (forward-switch на Bank 0).<
 </tbody>
 </table>
 <p>Симметрия: обе подпрограммы switch на <code>$FFF2</code> в своих банках — стандартный long-call pattern F8.</p>
-<h2 id="4_2">4. Ключевые подпрограммы</h2>
+<h2 id="4_3">4. Ключевые подпрограммы</h2>
 <h3 id="bank-0">Bank 0</h3>
 <table>
 <thead>
@@ -1132,7 +1272,7 @@ Exit: <code>$F9A6</code> = <code>JMP $FFF2</code> (forward-switch на Bank 0).<
 </table>
 <h2 id="5-f54cf9a6">5. Карта главного блока ($F54C–$F9A6)</h2>
 <p>Подробная карта областей A–N — см. главу «Архитектура ROM», §6.</p>
-<h2 id="6">6. Косвенный доступ к данным</h2>
+<h2 id="6_1">6. Косвенный доступ к данным</h2>
 <p>Спрайт-таблицы читаются через <code>LDA ($80),Y</code> и <code>LDA ($82),Y</code> в <code>$F54F+</code>. Указатели <code>$80</code> / <code>$82</code> инициализируются в init.</p>
 <h2 id="7-zero-page">7. Zero-page (сводка)</h2>
 <p>Полная таблица — см. главу «Архитектура ROM», §8.</p>
@@ -1142,7 +1282,7 @@ Exit: <code>$F9A6</code> = <code>JMP $FFF2</code> (forward-switch на Bank 0).<
 <li>Приложение B — таблица адресов <code>$DD00–$DFFF</code>.</li>
 </ul>
 <h1 id="_4">Графика</h1>
-<h2 id="1_4">1. Расположение графических данных</h2>
+<h2 id="1_5">1. Расположение графических данных</h2>
 <p>Графические таблицы сосредоточены в Bank 1 (<code>$FB28–$FC4E</code>), цвета и конфигурация — в <code>$FE00</code>. Часть таблиц используется совместно с аудио-подсистемой (см. «Звук», §5).</p>
 <h2 id="2-fe00">2. Цвета и конфигурация ($FE00)</h2>
 <table>
@@ -1168,7 +1308,7 @@ Exit: <code>$F9A6</code> = <code>JMP $FFF2</code> (forward-switch на Bank 0).<
 </tbody>
 </table>
 <p>Цвета <code>$FE04</code> соответствуют типам врагов: <code>44</code> — луноход (игрок), <code>0E</code> — жёлтый, <code>72</code> — фиолетовый, <code>D6</code> — серый/белый.</p>
-<h2 id="3_3">3. Типы врагов и цвета</h2>
+<h2 id="3_4">3. Типы врагов и цвета</h2>
 <p>Цвета берутся из таблицы <code>$FE04</code>. Визуальная сверка в Gopher2600 подтвердила типы:</p>
 <table>
 <thead>
@@ -1553,7 +1693,7 @@ $D21D: STA $16   ; Тип сигнала (AUDC1) из $DF6D
        RTS
 </code></pre>
 <p>Это <strong>не звук</strong>, а счётчик очков и таймера — обеспечивает десятичный вывод (счёт <code>400</code>, таймер <code>015</code> на экране).</p>
-<h2 id="5_2">5. Дампы таблиц</h2>
+<h2 id="5_3">5. Дампы таблиц</h2>
 <table>
 <thead>
 <tr>
@@ -1600,10 +1740,10 @@ $D21D: STA $16   ; Тип сигнала (AUDC1) из $DF6D
 - <code>AUDF1</code> — свип частоты (sweep).
 - <code>AUDC1</code> — типы сигнала (тон / шум).
 - <code>$DFA6</code> — звук мотора (вибрация).</p>
-<h2 id="6_1">6. Правовая заметка</h2>
+<h2 id="6_2">6. Правовая заметка</h2>
 <p>Документ содержит структуру кода (адреса, таблицы, назначение). Hex-фрагменты минимальны (≤16 байт). ROM © Atari / Irem.</p>
 <h1 id="_5">Игровая механика</h1>
-<h2 id="1_5">1. Таблица очков</h2>
+<h2 id="1_6">1. Таблица очков</h2>
 <h3 id="_6">Прыжки</h3>
 <table>
 <thead>
@@ -1824,7 +1964,7 @@ $F72B: CMP #$A0      ; Сравниваем с 160 (ширина экрана)
 <h2 id="9_1">9. Правовая заметка</h2>
 <p>Документ содержит структуру кода и данные (адреса, таблицы, назначение). ROM © Atari / Irem.</p>
 <h1 id="dd00dfff">Данные уровней ($DD00–$DFFF)</h1>
-<h2 id="1_6">1. Обзор</h2>
+<h2 id="1_7">1. Обзор</h2>
 <p>Диапазон <code>$DD00–$DFFF</code> (Bank 0) содержит все данные для отрисовки уровней и управления препятствиями.</p>
 <h2 id="2-dd00dd19">2. Карта препятствий ($DD00–$DD19)</h2>
 <p>26 байт, по одному на сегмент (A–Z). Управляется переменной <code>$E4</code> (счётчик сегментов).</p>
@@ -1923,16 +2063,16 @@ $F72B: CMP #$A0      ; Сравниваем с 160 (ширина экрана)
 <li>Приложение B — таблица адресов <code>$DD00–$DFFF</code> (полная).</li>
 </ul>
 <h1 id="ld80e">Скрытый код LD80E</h1>
-<h2 id="1_7">1. Что это</h2>
+<h2 id="1_8">1. Что это</h2>
 <p>Фрагмент кода в Bank 0: <strong><code>$D80E–$DBAB</code></strong>, ~926 байт. По функциональности — <strong>Game Loop / VBLANK Update</strong>: обработка ввода, скроллинг, коллизии, обновление объектов.</p>
-<h2 id="2">2. Почему был «скрыт»</h2>
+<h2 id="2_1">2. Почему был «скрыт»</h2>
 <p>При дизассемблировании Distella пометила этот блок как <code>.byte</code> (данные), потому что не смогла отследить косвенный переход:</p>
 <pre><code>LD7FB → JMP.ind ($0080)
 </code></pre>
 <p>Косвенный переход через zero-page указатель <code>$0080</code> — линейный анализ Distella не мог пройти дальше по этому пути.</p>
-<h2 id="3_4">3. Как восстановлен</h2>
+<h2 id="3_5">3. Как восстановлен</h2>
 <p>Дизассемблирование через <strong>radare2</strong> (рекурсивный анализ с обходом indirect-переходов). Результат — валидный 6502-код.</p>
-<h2 id="4_3">4. Функциональная структура</h2>
+<h2 id="4_4">4. Функциональная структура</h2>
 <table>
 <thead>
 <tr>
@@ -1979,7 +2119,7 @@ $F72B: CMP #$A0      ; Сравниваем с 160 (ширина экрана)
 </tr>
 </tbody>
 </table>
-<h2 id="5_3">5. Ключевые структуры данных</h2>
+<h2 id="5_4">5. Ключевые структуры данных</h2>
 <table>
 <thead>
 <tr>
@@ -2014,15 +2154,15 @@ $F72B: CMP #$A0      ; Сравниваем с 160 (ширина экрана)
 </tr>
 </tbody>
 </table>
-<h2 id="6_2">6. Сохранение в сборке</h2>
+<h2 id="6_3">6. Сохранение в сборке</h2>
 <p>Для byte-for-byte rebuild блок <code>$D80E–$DBAB</code> <strong>остаётся в <code>bank0.asm</code> как <code>.byte</code></strong> — так его маркирует Distella. Это не мешает верификации (ROM совпадает), но полный дизасм — только в данном документе / в репозитории.</p>
 <p>См. полный листинг: <code>docs/atari2600/hidden_code_d80e.md</code>.</p>
 <h2 id="7">7. Правовая заметка</h2>
 <p>Код восстановлен в рамках разрешённого реверса ROM. ROM © Atari / Irem.</p>
 <h1 id="_10">Верификация</h1>
-<h2 id="1_8">1. Цель</h2>
+<h2 id="1_9">1. Цель</h2>
 <p>Доказать корректность реверс-инжиниринга: собранный из исходников ROM совпадает с оригиналом <strong>байт в байт</strong>.</p>
-<h2 id="2_1">2. Метод</h2>
+<h2 id="2_2">2. Метод</h2>
 <ol>
 <li>Дизассемблирование ROM (<code>mp_u.a26</code>) через Distella v3.02 → 2 банка.</li>
 <li>Конвертация листингов в формат DASM.</li>
@@ -2036,7 +2176,7 @@ $F72B: CMP #$A0      ; Сравниваем с 160 (ширина экрана)
 <li>Принудительный <code>ORG $F000</code> → DASM пересчитывает все абсолютные адреса (+$2000) → ROM <strong>не совпадает</strong>.</li>
 <li><strong>Решение:</strong> оставить <code>ORG $D000</code> для Bank 0 (как сгенерировала Distella). Тогда все <code>JMP</code> / <code>JSR</code> указывают на правильные физические адреса оригинального ROM.</li>
 </ul>
-<h2 id="4_4">4. Результат</h2>
+<h2 id="4_5">4. Результат</h2>
 <table>
 <thead>
 <tr>
@@ -2059,7 +2199,7 @@ $F72B: CMP #$A0      ; Сравниваем с 160 (ширина экрана)
 </tr>
 </tbody>
 </table>
-<h2 id="5_4">5. Верификация аннотаций</h2>
+<h2 id="5_5">5. Верификация аннотаций</h2>
 <ul>
 <li>33 патча (<code>patch_100…patch_133</code>) — последовательные улучшения аннотаций.</li>
 <li>JSON-метки и комментарии (<code>comments_bank0.json</code>, <code>comments_bank1.json</code>, <code>labels.json</code>) — итоговые аннотации.</li>
@@ -2077,6 +2217,316 @@ $F72B: CMP #$A0      ; Сравниваем с 160 (ширина экрана)
 <h2 id="8_2">8. Правовая заметка</h2>
 <p>ROM © Atari / Irem. Публикация листингов разрешена по индивидуальной договорённости (2026-12-28). Скрипт <code>build_rom.sh</code> не содержит ROM-байтов.</p>
 <h1 id="future-work">Future Work</h1>
-<h1 id="_11">Глоссарий</h1>
+<p>Проект не закрыт: статика и byte-for-byte верификация завершены, но часть задач по визуальной верификации и документированию остаётся.</p>
+<h2 id="1_10">1. Визуальная верификация уровней</h2>
+<p>В работе: генерация 26 скриншотов сегментов A–Z через Gopher2600 headless для визуальной сверки с таблицей <code>$DD00</code>.</p>
+<h2 id="2_3">2. Извлечение спрайтов</h2>
+<p>MP-2600-GFX-EXTRACT — извлечение всех спрайтов и шрифтов в PNG.</p>
+<h2 id="3-poke-">3. Справочник POKE-адресов</h2>
+<p>MP-2600-POKE-REFERENCE — единый справочник POKE-адресов (RAM, TIA).</p>
+<h2 id="4_6">4. Книга</h2>
+<p>MP-BOOK-2600 — полноформатная книга по итогам разбора (на базе данного отчёта).</p>
+<h2 id="5_6">5. Правовая заметка</h2>
+<p>ROM © Atari / Irem. Публикация листингов — по индивидуальной договорённости (2026-12-28).</p>
+<h1 id="a-100133">Приложение A — Список патчей (100–133)</h1>
+<p>Патчи в <code>tools/atari2600/</code>. Нумерация с пропусками (109, 111, 114, 115, 122, 129 отсутствуют).</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Патч</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td><code>patch_100_2600_dump_fffx.py</code></td>
+<td>Дамп <code>$FFFx</code></td>
+</tr>
+<tr>
+<td>101</td>
+<td><code>patch_101_2600_disasm_notes_v3.py</code></td>
+<td>disasm_notes.md, v3</td>
+</tr>
+<tr>
+<td>102</td>
+<td><code>patch_102_2600_main_loop_md.py</code></td>
+<td>main_loop.md</td>
+</tr>
+<tr>
+<td>103</td>
+<td><code>patch_103_2600_main_loop_v2.py</code></td>
+<td>main_loop.md, v2</td>
+</tr>
+<tr>
+<td>104</td>
+<td><code>patch_104_2600_playfield_md.py</code></td>
+<td>playfield.md</td>
+</tr>
+<tr>
+<td>105</td>
+<td><code>patch_105_2600_gfx_manifest.py</code></td>
+<td>gfx_manifest.md</td>
+</tr>
+<tr>
+<td>106</td>
+<td><code>patch_106_2600_audio_gfx_update.py</code></td>
+<td>Обновление audio/gfx</td>
+</tr>
+<tr>
+<td>107</td>
+<td><code>patch_107_2600_audio_manifest.py</code></td>
+<td>audio_manifest.md</td>
+</tr>
+<tr>
+<td>108</td>
+<td><code>patch_108_2600_static_summary.py</code></td>
+<td>static_summary.md</td>
+</tr>
+<tr>
+<td>110</td>
+<td><code>patch_110_2600_gfx_enemies.py</code></td>
+<td>Типы врагов (gfx)</td>
+</tr>
+<tr>
+<td>112</td>
+<td><code>patch_112_2600_sprites_map.py</code></td>
+<td>Карта спрайтов</td>
+</tr>
+<tr>
+<td>113</td>
+<td><code>patch_113_2600_extralife.py</code></td>
+<td>Extra Life</td>
+</tr>
+<tr>
+<td>116</td>
+<td><code>patch_116_2600_game_mechanics_all.py</code></td>
+<td>game_mechanics.md (полный)</td>
+</tr>
+<tr>
+<td>117</td>
+<td><code>patch_117_2600_game_variations.py</code></td>
+<td>Game variations</td>
+</tr>
+<tr>
+<td>118</td>
+<td><code>patch_118_2600_course_map.py</code></td>
+<td>Карта курса</td>
+</tr>
+<tr>
+<td>119</td>
+<td><code>patch_119_2600_subroutines.py</code></td>
+<td>Субрутины</td>
+</tr>
+<tr>
+<td>120</td>
+<td><code>patch_120_2600_session27.py</code></td>
+<td>Session 27</td>
+</tr>
+<tr>
+<td>121</td>
+<td><code>patch_121_2600_session28.py</code></td>
+<td>Session 28</td>
+</tr>
+<tr>
+<td>123</td>
+<td><code>patch_123_2600_tables_safe.py</code></td>
+<td>Таблицы (safe-edit)</td>
+</tr>
+<tr>
+<td>124</td>
+<td><code>patch_124_2600_ldd00.py</code></td>
+<td><code>LD D00</code> / таблицы <code>$DD00</code></td>
+</tr>
+<tr>
+<td>125</td>
+<td><code>patch_125_2600_title_gameover.py</code></td>
+<td>Title / Game Over</td>
+</tr>
+<tr>
+<td>126</td>
+<td><code>patch_126_2600_gfx_fix.py</code></td>
+<td>Gfx fix</td>
+</tr>
+<tr>
+<td>127</td>
+<td><code>patch_127_2600_gaps.py</code></td>
+<td>Gaps</td>
+</tr>
+<tr>
+<td>128</td>
+<td><code>patch_128_2600_hidden_code.py</code></td>
+<td>Hidden code (LD80E)</td>
+</tr>
+<tr>
+<td>130</td>
+<td><code>patch_130_2600_hidden_md.py</code></td>
+<td>hidden_code_d80e.md</td>
+</tr>
+<tr>
+<td>131</td>
+<td><code>patch_131_2600_add_labels.py</code></td>
+<td>Добавление меток</td>
+</tr>
+<tr>
+<td>132</td>
+<td><code>patch_132_2600_audit_bank1_v2.py</code></td>
+<td>Аудит Bank 1, v2</td>
+</tr>
+<tr>
+<td>133</td>
+<td><code>patch_133_2600_level_data.py</code></td>
+<td>level_data.md</td>
+</tr>
+</tbody>
+</table>
+<p><strong>WIP (не включён):</strong> <code>patch_134_2600_level_screens.py</code> — генерация §8 level_data.md (визуальная верификация), untracked.</p>
+<h2 id="_11">Правовая заметка</h2>
+<p>Патчи — инструменты аннотирования; ROM-байты в них не воспроизводятся. ROM © Atari / Irem.</p>
+<h1 id="b-dd00dfff">Приложение B — Таблица адресов $DD00–$DFFF</h1>
+<p>Диапазон <code>$DD00–$DFFF</code> (Bank 0). Точные диапазоны и назначения — по данным статического анализа.</p>
+<h2 id="1_11">1. Карта препятствий и вспомогательные таблицы</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Размер</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$DD00–$DD19</code></td>
+<td>26</td>
+<td>Карта препятствий (сегменты A–Z)</td>
+</tr>
+<tr>
+<td><code>$DD1A–$DD1F</code></td>
+<td>6</td>
+<td>Смещения по X (<code>01 FF FF FE …</code>)</td>
+</tr>
+<tr>
+<td><code>$DD20–$DD27</code></td>
+<td>8</td>
+<td>Битовые маски (<code>80 20 40 10 …</code>), <code>AND $DD20,Y</code> в <code>LD80E</code></td>
+</tr>
+<tr>
+<td><code>$DD28–$DD3B</code></td>
+<td>20</td>
+<td>Маски коллизий</td>
+</tr>
+<tr>
+<td><code>$DD3C–$DD47</code></td>
+<td>12</td>
+<td>X-координаты маркеров (<code>14 28 3C 50 68</code> = 20, 40, 60, 80, 104)</td>
+</tr>
+<tr>
+<td><code>$DD5F–$DD66</code></td>
+<td>8</td>
+<td>Таблица бонусов (<code>01 01 02 FD 06 01 01 07</code>)</td>
+</tr>
+<tr>
+<td><code>$DD84–$DD9B</code></td>
+<td>24</td>
+<td>Y-позиции препятствий (<code>1B 23 29 2F 37 3F 45 4B 51</code>)</td>
+</tr>
+<tr>
+<td><code>$DDC5–$DF34</code></td>
+<td>368</td>
+<td>Данные ландшафта (Playfield Kernel <code>LF2DE</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-bank-0-channel-1">2. Звуковые таблицы (Bank 0, Channel 1)</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Размер</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$DF35–$DF6C</code></td>
+<td>56</td>
+<td>AUDV1 — громкость</td>
+</tr>
+<tr>
+<td><code>$DF6D–$DF77</code></td>
+<td>11</td>
+<td>AUDC1 — тип сигнала</td>
+</tr>
+<tr>
+<td><code>$DF78–$DFA5</code></td>
+<td>46</td>
+<td>AUDF1 — частота</td>
+</tr>
+<tr>
+<td><code>$DFA6–$DFE4</code></td>
+<td>63</td>
+<td>Частота мотора</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3_6">3. Промежутки</h2>
+<p>Диапазоны <code>$DD48–$DD5E</code>, <code>$DD67–$DD83</code>, <code>$DD9C–$DDC4</code>, <code>$DFE5–$DFFF</code> в документации не детализированы — заполняются по мере уточнения (см. «Future Work»).</p>
+<h2 id="4_7">4. Ссылки</h2>
+<ul>
+<li>Глава 9 — «Данные уровней», полное описание.</li>
+<li>Глава 7 — «Звук (TIA)», таблицы.</li>
+<li>Глава 10 — «Скрытый код LD80E», использование <code>$DD20</code> и <code>$DD28</code>.</li>
+</ul>
+<h1 id="_12">Глоссарий</h1>
+<p>Определения терминов и сокращений, используемых в отчёте.</p>
+<h2 id="a">A</h2>
+<p><strong>AUDC</strong> — Audio Control; TIA-регистр типа сигнала канала (тон/шум). <code>$15</code> (канал 0), <code>$16</code> (канал 1).
+<strong>AUDF</strong> — Audio Frequency; TIA-регистр частоты канала. <code>$17</code>, <code>$18</code>.
+<strong>AUDV</strong> — Audio Volume; TIA-регистр громкости канала. <code>$19</code>, <code>$1A</code>.</p>
+<h2 id="b">B</h2>
+<p><strong>Bank</strong> — блок ROM, отображаемый в адресное пространство 6502. В F8 mapper — 2 банка × 4 КБ.
+<strong>BCD</strong> — Binary-Coded Decimal. Каждая десятичная цифра занимает 4 бита. Используется для счёта и таймера (<code>SED</code> / <code>CLD</code>).</p>
+<h2 id="d">D</h2>
+<p><strong>DASM</strong> — ассемблер 6502 для обратной сборки ROM.
+<strong>Distella</strong> — дизассемблер 6502, ориентированный на Atari 2600.</p>
+<h2 id="f">F</h2>
+<p><strong>F8</strong> — схема bank switching для 8K ROM (2 банка × 4 КБ). Переключение через <code>$1FF8</code> / <code>$1FF9</code>.
+<strong>Fast-F8</strong> — вариант F8 с отображением банков в <code>$F000–$FFFF</code>.</p>
+<h2 id="g">G</h2>
+<p><strong>Gopher2600</strong> — эмулятор Atari 2600 (Go). Динамическая проверка и скриншоты.</p>
+<h2 id="h">H</h2>
+<p><strong>HMOVE</strong> — TIA-регистр применения сдвига спрайтов (<code>$2A</code>).
+<strong>HMCLR</strong> — сброс сдвига (<code>$2B</code>).</p>
+<h2 id="i">I</h2>
+<p><strong>IRQ</strong> — Interrupt Request. Вектор прерывания.</p>
+<h2 id="k">K</h2>
+<p><strong>Kernel</strong> — подпрограмма отрисовки скан-лайнов. В Moon Patrol: Playfield Kernel (<code>$F2DE</code>), Core Kernel (<code>$FD4D</code>).</p>
+<h2 id="l">L</h2>
+<p><strong>LD80E</strong> — условное имя скрытого блока кода (<code>$D80E–$DBAB</code>, Bank 0), не распознанного Distella.
+<strong>Листинг</strong> — результат дизассемблирования (текстовый файл с инструкциями).</p>
+<h2 id="n">N</h2>
+<p><strong>NMI</strong> — Non-Maskable Interrupt. Вектор прерывания.
+<strong>NTSC</strong> — телевизионный стандарт (60 Гц, 262 линии). USA-версия.</p>
+<h2 id="p">P</h2>
+<p><strong>PAL</strong> — телевизионный стандарт (50 Гц, 312 линий). EU-версия.
+<strong>PF</strong> — Playfield. TIA-регистры <code>$0D–$0F</code> (PF0–PF2).
+<strong>POKE</strong> — запись значения в адрес RAM (или регистр TIA) в обход обычной логики. Используется в отладке (Gopher2600).</p>
+<h2 id="r">R</h2>
+<p><strong>RESET</strong> — вектор сброса.
+<strong>RORG</strong> — директива DASM: relocation ORG (адрес исполнения кода).</p>
+<h2 id="s">S</h2>
+<p><strong>Sprite</strong> — графический объект (игрок, ракета, мяч), отрисовываемый TIA.</p>
+<h2 id="t">T</h2>
+<p><strong>TIA</strong> — Television Interface Adaptor. Микросхема графики, звука и ввода Atari 2600.</p>
+<h2 id="v">V</h2>
+<p><strong>VBLANK</strong> — TIA-регистр вертикального гашения (<code>$01</code>).
+<strong>VSYNC</strong> — TIA-регистр синхронизации (<code>$00</code>).</p>
+<h2 id="w">W</h2>
+<p><strong>WSYNC</strong> — TIA-регистр ожидания горизонтали (<code>$02</code>).</p>
+<h2 id="z">Z</h2>
+<p><strong>Zero-page (ZP)</strong> — первые 256 байт адресного пространства (<code>$0000–$00FF</code>). Быстрый доступ.</p>
+<h2 id="6_4">6</h2>
+<p><strong>6502</strong> — 8-битный микропроцессор. CPU в Atari 2600.</p>
 </body>
 </html>

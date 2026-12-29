@@ -27,6 +27,8 @@ FILES = [
     '10_hidden_code.md',
     '11_verification.md',
     '12_future_work.md',
+    'appendix_A_patches.md',
+    'appendix_B_addresses.md',
     'glossary/glossary.md',
 ]
 
