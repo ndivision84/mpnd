@@ -53,3 +53,10 @@ docs/atari2600/disasm_out/
 tools/atari2600/rebuild/*.asm
 tools/atari2600/rebuild/*.bin
 tools/atari2600/rebuild/*.a26
+
+# MP-2600 report intermediate
+book/*.typ
+
+# Disassembly listings (published per permission 2026-12-28)
+!tools/atari2600/rebuild/bank0.asm
+!tools/atari2600/rebuild/bank1.asm
